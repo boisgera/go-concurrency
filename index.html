@@ -656,7 +656,9 @@ numbers &lt;- <span class="hljs-number">2</span>
 <h3 id="%E2%9C%8C%EF%B8%8F-no-more-data-races">✌️ No more data races</h3>
 
 <p>Channels: safe to use concurrently</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-go"><span class="hljs-keyword">var</span> counter = <span class="hljs-number">0</span>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-go"><span class="hljs-keyword">package</span> main 
+
+<span class="hljs-keyword">var</span> counter = <span class="hljs-number">0</span>
 <span class="hljs-keyword">var</span> ch = <span class="hljs-built_in">make</span>(<span class="hljs-keyword">chan</span> <span class="hljs-type">int</span>, <span class="hljs-number">2000</span>)
 
 <span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">add</span><span class="hljs-params">(i <span class="hljs-type">int</span>)</span></span> {

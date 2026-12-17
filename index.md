@@ -434,6 +434,8 @@ func main() {
 Channels: safe to use concurrently
 
 ```go
+package main 
+
 var counter = 0
 var ch = make(chan int, 2000)
 
