@@ -526,6 +526,12 @@ func main() {
 
 or use the [`time` module](https://pkg.go.dev/time)  `Ticker` & `Timer` API!
 
+--- 
+
+### Select
+
+TODO: make an example with a bunch of periodic events?
+
 ---
 
 ![bg left:33%](images/tim-zankert-gm3M-CsuynI-unsplash.jpg)
@@ -558,4 +564,103 @@ func main() {
 	<-HappyNewYear(2027)
 	println("🥳 Happy New Year!")
 }
+```
+
+
+-----
+
+# Appendices
+
+-----
+
+## NATS
+
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/nats-io/nats.go"
+)
+```
+
+---
+
+```go
+
+package main
+func main() {
+	nc, _ := nats.Connect("demo.nats.io") // NATS demo server
+	defer nc.Close()
+
+	ch := make(chan *nats.Msg, 64)
+	nc.ChanSubscribe("foo", ch)
+	nc.Publish("foo", []byte("Hello from Go!"))
+	msg := <-ch
+	fmt.Printf("Received: subject=%q data=%q\n", msg.Subject, msg.Data)
+
+	nc.Flush()
+}
+```
+
+----
+
+## OpenAI & Ollama
+
+```go
+// A stateful chat with a local ollama model with the OpenAI API.
+// Make sure that the Ollama server is running and 
+// that you pulled the ministral-3:3b model beforehand.
+
+package main
+
+import (
+	"bufio"
+	"context"
+	"fmt"
+	"os"
+	"strings"
+
+	"github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/option"
+)
+
+const (
+	model  = "ministral-3:3b"
+	ollama = "http://localhost:11434/v1"
+)
+```
+
+-----
+
+```go
+
+package main
+
+func main() {
+	ai := openai.NewClient(option.WithBaseURL(ollama), option.WithAPIKey("unused"))
+	ctx := context.Background()
+	var messages []openai.ChatCompletionMessageParamUnion // the whole conversation, sent with every request
+	input := bufio.NewScanner(os.Stdin)
+	for {
+		fmt.Print("> ")
+		if !input.Scan() {
+			break // EOF (ctrl+d) or read error
+		}
+		text := strings.TrimSpace(input.Text())
+		if text == "" {
+			continue
+		}
+		messages = append(messages, openai.UserMessage(text))
+		response, _ := ai.Chat.Completions.New(ctx, openai.ChatCompletionNewParams{
+			Model:    model,
+			Messages: messages,
+		})
+		answer := response.Choices[0].Message.Content
+		messages = append(messages, openai.AssistantMessage(answer))
+		fmt.Printf("🤖 %s\n", answer)
+	}
+}
+
 ```
