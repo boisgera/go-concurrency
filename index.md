@@ -494,7 +494,7 @@ Consider instead
 ```go
 func Printer(m string, d time.Duration) {
 	for {
-		fmt.Print(m)
+		println(m)
 		time.Sleep(d)
 	}
 }

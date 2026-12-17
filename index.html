@@ -735,7 +735,7 @@ numbers &lt;- <span class="hljs-number">2</span>
 <p>Consider instead</p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-go"><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">Printer</span><span class="hljs-params">(m <span class="hljs-type">string</span>, d time.Duration)</span></span> {
 	<span class="hljs-keyword">for</span> {
-		fmt.Print(m)
+		<span class="hljs-built_in">println</span>(m)
 		time.Sleep(d)
 	}
 }
