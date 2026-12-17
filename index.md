@@ -530,7 +530,30 @@ or use the [`time` module](https://pkg.go.dev/time)  `Ticker` & `Timer` API!
 
 ### Select
 
-TODO: make an example with a bunch of periodic events?
+Wait on several channels at once:
+
+```go
+package main
+
+import "time"
+
+func main() {
+	fast := time.Tick(time.Second / 10)
+	slow := time.Tick(time.Second)
+	stop := time.After(5 * time.Second)
+	for {
+		select {
+		case <-fast:
+			println("FAST")
+		case <-slow:
+			println("SLOW")
+		case <-stop:
+			println("STOP")
+			return
+		}
+	}
+}
+```
 
 ---
 
