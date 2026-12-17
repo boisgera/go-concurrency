@@ -624,7 +624,7 @@ func main() {
 
 	ch := make(chan *nats.Msg, 64)
 	nc.ChanSubscribe("foo", ch)
-	nc.Publish("foo", []byte("Hello from Go!"))
+	nc.Publish("go", []byte("Hello from Go!"))
 	msg := <-ch
 	fmt.Printf("Received: subject=%q data=%q\n", msg.Subject, msg.Data)
 }
@@ -632,13 +632,17 @@ func main() {
 
 ----
 
-## Ollama
+## Ollama & OpenAI API
 
-A stateful chat with a local ollama model with the OpenAI API.
-You need to make sure that 
-- the Ollama server is installed and running and 
-- you pulled the ministral-3:3b model beforehand.
+🤖 Chat with a local LLM model. 
 
+Make sure that 
+- an [Ollama] server is installed and running, 
+- you pulled the `ministral-3:3b` model.
+
+[Ollama]: https://ollama.com/
+
+-----
 
 ```go
 
@@ -670,7 +674,7 @@ package main
 func main() {
 	ai := openai.NewClient(option.WithBaseURL(ollama), option.WithAPIKey("unused"))
 	ctx := context.Background()
-	var messages []openai.ChatCompletionMessageParamUnion // the whole conversation, sent with every request
+	var messages []openai.ChatCompletionMessageParamUnion
 	input := bufio.NewScanner(os.Stdin)
 	for {
 		fmt.Print("> ")
@@ -678,9 +682,6 @@ func main() {
 			break // EOF (ctrl+d) or read error
 		}
 		text := strings.TrimSpace(input.Text())
-		if text == "" {
-			continue
-		}
 		messages = append(messages, openai.UserMessage(text))
 		response, _ := ai.Chat.Completions.New(ctx, openai.ChatCompletionNewParams{
 			Model:    model,
