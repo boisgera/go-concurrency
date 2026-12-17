@@ -555,7 +555,7 @@ func HappyNewYear(year int) chan struct{} {
 }
 
 func main() {
-	<-HappyNewYear(2026)
+	<-HappyNewYear(2027)
 	println("🥳 Happy New Year!")
 }
 ```
