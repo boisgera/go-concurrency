@@ -3,6 +3,11 @@ marp: true
 title: Go Concurrency
 author: Sébastien Boisgérault
 theme: uncover
+style: |
+  pre, code {
+    tab-size: 4;
+    -moz-tab-size: 4;
+  }
 ---
 
 # Go Concurrency
@@ -18,16 +23,13 @@ theme: uncover
 ```go
 package main
 
-import (
-    "fmt"
-    "time"
-)
+import "time"
 
 func say(s string) {
-    for i := 0; i < 3; i++ {
-        time.Sleep(100 * time.Millisecond)
-        fmt.Println(s)
-    }
+	for i := 0; i < 3; i++ {
+		time.Sleep(100 * time.Millisecond)
+		println(s)
+	}
 }
 ```
 
@@ -39,8 +41,8 @@ func say(s string) {
 
 ```go
 func main() {
-    say("hello")
-    say("world")
+	say("hello")
+	say("world")
 }
 ```
 
@@ -52,8 +54,8 @@ func main() {
 
 ```go
 func main() {
-    go say("hello")
-    say("world")
+	go say("hello")
+	say("world")
 }
 ```
 
@@ -102,9 +104,9 @@ Make sure that all messages are printed:
 
 ```go
 func main() {
-    go say("hello")
-    say("world")
-    time.Sleep(1 * time.Second)
+	go say("hello")
+	say("world")
+	time.Sleep(1 * time.Second)
 }
 ```
 
@@ -120,14 +122,14 @@ package main
 import "sync"
 
 func main() {
-    wg := sync.WaitGroup{}
-    wg.Add(1)
-    go func() {
-        say("hello")
-        wg.Done()
-    }()
-    say("world")
-    wg.Wait()
+	wg := sync.WaitGroup{}
+	wg.Add(1)
+	go func() {
+		say("hello")
+		wg.Done()
+	}()
+	say("world")
+	wg.Wait()
 }
 ```
 
@@ -143,12 +145,12 @@ package main
 import "github.com/sourcegraph/conc"
 
 func main() {
-    wg := conc.WaitGroup{}
-    wg.Go(func() {
-        say("hello")
-    })
-    say("world")
-    wg.Wait()
+	wg := conc.WaitGroup{}
+	wg.Go(func() {
+		say("hello")
+	})
+	say("world")
+	wg.Wait()
 }
 ```
 
@@ -166,12 +168,12 @@ package main
 import "sync"
 
 func main() {
-    wg := sync.WaitGroup{}
-    wg.Go(func() {
-        say("hello")
-    })
-    say("world")
-    wg.Wait()
+	wg := sync.WaitGroup{}
+	wg.Go(func() {
+		say("hello")
+	})
+	say("world")
+	wg.Wait()
 }
 ```
 
@@ -188,21 +190,21 @@ import "time"
 var counter = 0
 
 func add(i int) {
-    counter += i
+	counter += i
 }
 
 
 func main() {
-    for {
-        println(counter)
-        // 🔨 Hammer the counter!
-        for i := 0; i < 1000; i++ {
-            go add(1)
-            go add(-1)
-        }
-        // 😴 Let the dust settle
-        time.Sleep(time.Second) 
-    }
+	for {
+		println(counter)
+		// 🔨 Hammer the counter!
+		for i := 0; i < 1000; i++ {
+			go add(1)
+			go add(-1)
+		}
+		// 😴 Let the dust settle
+		time.Sleep(time.Second) 
+	}
 }
 ```
 
@@ -254,7 +256,7 @@ ready := make(chan bool) // same as make(chan bool, 0)
 ```go
 message <- "Hello world!"
 s := <-message
-fmt.Println(s) // Hello world!
+println(s) // Hello world!
 t := <-message // ⏳ blocked
 ```
 
@@ -269,10 +271,10 @@ message <- "world! // ⏳ blocked
 numbers <- 0
 numbers <- 1
 numbers <- 2
-fmt.Println(<-numbers)
-fmt.Println(<-numbers)
-fmt.Println(<-numbers)
-fmt.Println(<-numbers) // ⏳ blocked
+println(<-numbers)
+println(<-numbers)
+println(<-numbers)
+println(<-numbers) // ⏳ blocked
 ```
 
 ---
@@ -307,17 +309,17 @@ package main
 var ready = make(chan bool)
 
 func Greetings() {
-    for i:=0; i<10; i++ {
-        fmt.Println("Hello world!")
-    }
-    ready <- true
+	for i:=0; i<10; i++ {
+		println("Hello world!")
+	}
+	ready <- true
 } 
 
 func main() {
-    fmt.Println("begin")
-    go Greetings()
-    <-ready // Wait for the end!
-    fmt.Println("end")
+	println("begin")
+	go Greetings()
+	<-ready // Wait for the end!
+	println("end")
 }
 
 ```
@@ -332,19 +334,19 @@ package main
 var c = make(chan int, 2)
 
 func sum(s []int) {
-    sum := 0
-    for _, v := range s {
-        sum += v
-    }
-    c <- sum
+	sum := 0
+	for _, v := range s {
+		sum += v
+	}
+	c <- sum
 }
 
 func main() {
-    s := []int{7, 2, 8, -9, 4, 0}
-    go sum(s[:len(s)/2])
-    go sum(s[len(s)/2:])
-    x, y := <-c, <-c
-    println(x, y, x+y)
+	s := []int{7, 2, 8, -9, 4, 0}
+	go sum(s[:len(s)/2])
+	go sum(s[len(s)/2:])
+	x, y := <-c, <-c
+	println(x, y, x+y)
 }
 ```
 
@@ -356,14 +358,14 @@ func main() {
 package main
 
 func throttled(input chan string) chan string {
-    output := make(chan string)
-    go func() {
-        for {
-            output <- <-input
-            time.Sleep(3 * time.Second)
-        }
-    }()
-    return output
+	output := make(chan string)
+	go func() {
+		for {
+			output <- <-input
+			time.Sleep(3 * time.Second)
+		}
+	}()
+	return output
 }
 ```
 -----
@@ -372,13 +374,13 @@ func throttled(input chan string) chan string {
 package main
 
 func main() {
-    input := make(chan string, 10)
-    output := throttled(input)
-    for i:=0; i<10; i++ {
-        input <- "Hello world!"
-    }
-    for i:=0; i<10; i++ {
-        println(<-output)
+	input := make(chan string, 10)
+	output := throttled(input)
+	for i:=0; i<10; i++ {
+		input <- "Hello world!"
+	}
+	for i:=0; i<10; i++ {
+		println(<-output)
 }
 ```
 
@@ -389,30 +391,37 @@ func main() {
 package main
 
 func generate(ch chan int) {
-    for i := 2; ; i++ {
-        ch <- i
-    }
+	for i := 2; ; i++ {
+		ch <- i
+	}
 }
 
 func filter(in, out chan int, prime int) {
-    for {
-        i := <-in
-        if i%prime != 0 {
-            out <- i
-        }
-    }
+	for {
+		i := <-in
+		if i%prime != 0 {
+			out <- i
+		}
+	}
 }
 
+```
+
+---
+
+```go
+package main 
+
 func main() {
-    ch := make(chan int)
-    go generate(ch)
-    for {
-        prime := <-ch
-        println(prime)
-        ch1 := make(chan int)
-        go filter(ch, ch1, prime)
-        ch = ch1
-    }
+	ch := make(chan int)
+	go generate(ch)
+	for {
+		prime := <-ch
+		println(prime)
+		ch1 := make(chan int)
+		go filter(ch, ch1, prime)
+		ch = ch1
+	}
 }
 ```
 
@@ -430,13 +439,13 @@ var counter = 0
 var ch = make(chan int, 2000)
 
 func add(i int) {
-    ch <- i
+	ch <- i
 }
 
 func counterHandler() {
-    for {
-        counter += <-ch
-    }
+	for {
+		counter += <-ch
+	}
 }
 ```
 
@@ -446,16 +455,16 @@ func counterHandler() {
 package main
 
 func main() {
-    go counterHandler() // ⚡ New!
-    for {
-        // 🔨 Hammer the counter!
-        for i := 0; i < 1000; i++ {
-            go add(1)
-            go add(-1)
-        }
-        time.Sleep(time.Second) // 😴
-        println(counter) // 📈
-    }
+	go counterHandler() // ⚡ New!
+	for {
+		// 🔨 Hammer the counter!
+		for i := 0; i < 1000; i++ {
+			go add(1)
+			go add(-1)
+		}
+		time.Sleep(time.Second) // 😴
+		println(counter) // 📈
+	}
 }
 ```
 
@@ -467,13 +476,13 @@ Sequential implementation of two concurrent processes:
 
 ```go
 for {
-    for i:=0; i < 10; i++ {
-        // Executed at ~10Hz
-        fmt.Println("FAST")
-        time.Sleep(time.Second / 10) 
-    }
-    // Executed at ~1Hz
-    fmt.Println("SLOW") 
+	for i:=0; i < 10; i++ {
+		// Executed at ~10Hz
+		println("FAST")
+		time.Sleep(time.Second / 10) 
+	}
+	// Executed at ~1Hz
+	println("SLOW") 
 }
 ```
 
@@ -483,15 +492,15 @@ Consider instead
 
 ```go
 func Printer(m string, d time.Duration) {
-    for {
-        fmt.Print(m)
-        time.Sleep(d)
-    }
+	for {
+		fmt.Print(m)
+		time.Sleep(d)
+	}
 }
 
 func main() {
-    go Printer("FAST", time.Second / 10)
-    Printer("SLOW", time.Second)
+	go Printer("FAST", time.Second / 10)
+	Printer("SLOW", time.Second)
 }
 ```
 
@@ -501,16 +510,16 @@ Even better
 
 ```go
 func Printer(m string, d time.Duration) {
-    for {
-        wait := time.After(d)
-        fmt.Println(m)
-        <-wait
-    }
+	for {
+		wait := time.After(d)
+		println(m)
+		<-wait
+	}
 }
 
 func main() {
-    go Printer("FAST", time.Second / 10)
-    Printer("SLOW", time.Second)
+	go Printer("FAST", time.Second / 10)
+	Printer("SLOW", time.Second)
 }
 ```
 
@@ -526,26 +535,26 @@ package main
 import "time"
 
 func HappyNewYear(year int) chan struct{} {
-    trigger := make(chan struct{})
-    newYear := time.Date(
-        year, time.January,
-        0, 0, 0, 0, 0, time.UTC)
+	trigger := make(chan struct{})
+	newYear := time.Date(
+		year, time.January,
+		0, 0, 0, 0, 0, time.UTC)
 
-    go func() {
-        for {
-            if time.Now().After(newYear) {
-                trigger <- struct{}{}
-                return
-            }
-            time.Sleep(time.Second)
-        }
-    }()
+	go func() {
+		for {
+			if time.Now().After(newYear) {
+				trigger <- struct{}{}
+				return
+			}
+			time.Sleep(time.Second)
+		}
+	}()
 
-    return trigger
+	return trigger
 }
 
 func main() {
-    <-HappyNewYear(2026)
-    println("🥳 Happy New Year!")
+	<-HappyNewYear(2026)
+	println("🥳 Happy New Year!")
 }
 ```
