@@ -598,6 +598,10 @@ func main() {
 
 ## NATS
 
+Publish-subscribe communication with [NATS]
+
+[NATS]: https://nats.io/
+
 ```go
 package main
 
@@ -623,8 +627,6 @@ func main() {
 	nc.Publish("foo", []byte("Hello from Go!"))
 	msg := <-ch
 	fmt.Printf("Received: subject=%q data=%q\n", msg.Subject, msg.Data)
-
-
 }
 ```
 

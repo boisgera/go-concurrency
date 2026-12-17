@@ -874,6 +874,7 @@ numbers &lt;- <span class="hljs-number">2</span>
 }
 ;">
 <h2 id="nats">NATS</h2>
+<p>Publish-subscribe communication with <a href="https://nats.io/">NATS</a></p>
 <pre is="marp-pre" data-auto-scaling="downscale-only"><code class="language-go"><span class="hljs-keyword">package</span> main
 
 <span class="hljs-keyword">import</span> (
@@ -904,8 +905,6 @@ numbers &lt;- <span class="hljs-number">2</span>
 	nc.Publish(<span class="hljs-string">&quot;foo&quot;</span>, []<span class="hljs-type">byte</span>(<span class="hljs-string">&quot;Hello from Go!&quot;</span>))
 	msg := &lt;-ch
 	fmt.Printf(<span class="hljs-string">&quot;Received: subject=%q data=%q\n&quot;</span>, msg.Subject, msg.Data)
-
-
 }
 </code></pre>
 </section>
