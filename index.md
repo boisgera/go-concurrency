@@ -404,7 +404,6 @@ func filter(in, out chan int, prime int) {
 		}
 	}
 }
-
 ```
 
 ---
