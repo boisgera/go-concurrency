@@ -568,7 +568,7 @@ func HappyNewYear(year int) chan struct{} {
 	trigger := make(chan struct{})
 	newYear := time.Date(
 		year, time.January,
-		0, 0, 0, 0, 0, time.UTC)
+		1, 0, 0, 0, 0, time.UTC)
 
 	go func() {
 		for {
@@ -616,6 +616,7 @@ package main
 func main() {
 	nc, _ := nats.Connect("demo.nats.io") // NATS demo server
 	defer nc.Close()
+	defer nc.Flush()
 
 	ch := make(chan *nats.Msg, 64)
 	nc.ChanSubscribe("foo", ch)
@@ -623,18 +624,21 @@ func main() {
 	msg := <-ch
 	fmt.Printf("Received: subject=%q data=%q\n", msg.Subject, msg.Data)
 
-	nc.Flush()
+
 }
 ```
 
 ----
 
-## OpenAI & Ollama
+## Ollama
+
+A stateful chat with a local ollama model with the OpenAI API.
+You need to make sure that 
+- the Ollama server is installed and running and 
+- you pulled the ministral-3:3b model beforehand.
+
 
 ```go
-// A stateful chat with a local ollama model with the OpenAI API.
-// Make sure that the Ollama server is running and 
-// that you pulled the ministral-3:3b model beforehand.
 
 package main
 
