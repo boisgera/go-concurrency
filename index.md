@@ -623,7 +623,7 @@ func main() {
 	defer nc.Flush()
 
 	ch := make(chan *nats.Msg, 64)
-	nc.ChanSubscribe("foo", ch)
+	nc.ChanSubscribe("go", ch)
 	nc.Publish("go", []byte("Hello from Go!"))
 	msg := <-ch
 	fmt.Printf("Received: subject=%q data=%q\n", msg.Subject, msg.Data)

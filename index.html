@@ -901,7 +901,7 @@ numbers &lt;- <span class="hljs-number">2</span>
 	<span class="hljs-keyword">defer</span> nc.Flush()
 
 	ch := <span class="hljs-built_in">make</span>(<span class="hljs-keyword">chan</span> *nats.Msg, <span class="hljs-number">64</span>)
-	nc.ChanSubscribe(<span class="hljs-string">&quot;foo&quot;</span>, ch)
+	nc.ChanSubscribe(<span class="hljs-string">&quot;go&quot;</span>, ch)
 	nc.Publish(<span class="hljs-string">&quot;go&quot;</span>, []<span class="hljs-type">byte</span>(<span class="hljs-string">&quot;Hello from Go!&quot;</span>))
 	msg := &lt;-ch
 	fmt.Printf(<span class="hljs-string">&quot;Received: subject=%q data=%q\n&quot;</span>, msg.Subject, msg.Data)
